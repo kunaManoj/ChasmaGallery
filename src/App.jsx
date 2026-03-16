@@ -774,6 +774,38 @@ const App = () => {
             </div>
           </motion.section>
 
+          {/* Trending Shapes Section */}
+          <motion.section
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="section-padding" style={{ background: 'var(--bg-main)' }}>
+            <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '3.5rem' }}>Trending Shapes</h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '2rem', textAlign: 'center', maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
+              {[
+                { name: "Rectangle", img: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=400&q=80" },
+                { name: "Cateye", img: "https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=400&q=80" },
+                { name: "Aviator", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=400&q=80" },
+                { name: "Geometric", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80" },
+                { name: "Round", img: "https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=400&q=80" },
+                { name: "Clubmaster", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80" }
+              ].map((shape, idx) => (
+                <motion.div
+                  whileHover={{ scale: 1.08 }}
+                  key={idx}
+                  style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}
+                  onClick={() => goTo('shop')}
+                >
+                  <div className="trending-circle" style={{ width: '150px', height: '150px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '1.2rem', overflow: 'hidden', boxShadow: '0 4px 15px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                    <img src={shape.img} alt={shape.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+                  <h4 style={{ fontWeight: 700, fontSize: '1.15rem', color: 'var(--text-main)' }}>{shape.name}</h4>
+                </motion.div>
+              ))}
+            </div>
+          </motion.section>
+
           {/* Product Categories */}
           <motion.section
             initial={{ opacity: 0, y: 50 }}
@@ -867,7 +899,6 @@ const App = () => {
           {[
             { title: 'Featured Products', items: featuredSliderProducts },
             { title: 'Latest Releases', items: latestSliderProducts },
-            { title: 'Popular Frames', items: popularSliderProducts },
           ].map(({ title, items }) => (
             <div key={title} style={{ display: 'contents' }}>
               <motion.section
@@ -978,39 +1009,6 @@ const App = () => {
                         background: rgba(255,255,255,0.15) !important;
                       }
                     `}} />
-                  </div>
-                </motion.section>
-              )}
-
-              {title === 'Latest Releases' && (
-                <motion.section
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                  className="section-padding" style={{ background: 'var(--bg-main)' }}>
-                  <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '3.5rem' }}>Trending Shapes</h2>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '2rem', textAlign: 'center', maxWidth: '1100px', margin: '0 auto', padding: '0 1rem' }}>
-                    {[
-                      { name: "Rectangle", img: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=400&q=80" },
-                      { name: "Cateye", img: "https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=400&q=80" },
-                      { name: "Aviator", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=400&q=80" },
-                      { name: "Geometric", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80" },
-                      { name: "Round", img: "https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=400&q=80" },
-                      { name: "Clubmaster", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80" }
-                    ].map((shape, idx) => (
-                      <motion.div
-                        whileHover={{ scale: 1.08 }}
-                        key={idx}
-                        style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}
-                        onClick={() => goTo('shop')}
-                      >
-                        <div className="trending-circle" style={{ width: '150px', height: '150px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '1.2rem', overflow: 'hidden', boxShadow: '0 4px 15px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.08)' }}>
-                          <img src={shape.img} alt={shape.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        </div>
-                        <h4 style={{ fontWeight: 700, fontSize: '1.15rem', color: 'var(--text-main)' }}>{shape.name}</h4>
-                      </motion.div>
-                    ))}
                   </div>
                 </motion.section>
               )}
@@ -1131,6 +1129,87 @@ const App = () => {
                     </motion.div>
                   ))}
                 </div>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Popular Frames Section */}
+          <motion.section
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="section-padding" style={{ padding: '2.5rem 0' }}>
+            <div style={{ width: '100vw', marginLeft: 'calc(50% - 50vw)', padding: 0 }}>
+              <div className="product-slider-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem', padding: '0 1.5rem' }}>
+                <h2 className="product-slider-title" style={{ fontSize: '2.2rem' }}>Popular Frames</h2>
+                <button type="button" onClick={() => goTo('shop')} style={{ color: 'var(--primary)', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}>View All</button>
+              </div>
+
+              <div className="product-slider" style={{ position: 'relative', overflow: 'hidden', width: '100%' }}>
+                <div
+                  className="product-track"
+                  style={{
+                    display: 'flex',
+                    gap: '1rem',
+                    overflowX: 'auto',
+                    padding: '1rem 2rem 2rem 2rem',
+                    scrollPaddingLeft: '2rem',
+                    scrollSnapType: 'x mandatory',
+                    WebkitOverflowScrolling: 'touch',
+                    scrollBehavior: 'smooth',
+                  }}
+                >
+                  {popularSliderProducts.map((product, idx) => (
+                    <motion.div
+                      key={`${product.id}-${idx}`}
+                      className="glass product-card"
+                      onClick={() => handleProductClick(product)}
+                      style={{
+                        padding: '0.9rem',
+                        borderRadius: '1.3rem',
+                        minWidth: '200px',
+                        flex: '0 0 auto',
+                        scrollSnapAlign: 'start',
+                      }}
+                    >
+                      <div className="card-img-wrap" style={{ height: '200px', borderRadius: '1rem', overflow: 'hidden', marginBottom: '0.85rem', position: 'relative' }}>
+                        <img src={product.image} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={product.name} />
+                        <div className="card-heart" style={{ display: 'none', position: 'absolute', top: '0.5rem', right: '0.5rem', width: '30px', height: '30px', borderRadius: '50%', background: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', cursor: 'pointer', backdropFilter: 'blur(4px)', color: '#ff4d4d' }} onClick={(e) => e.stopPropagation()}>❤️</div>
+                      </div>
+                      <h4 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{product.name}</h4>
+                      <p className="card-desc" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{product.categoryLabel || 'with Free lenses'}</p>
+
+                      {/* Desktop price row */}
+                      <div className="card-desktop-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem' }}>
+                        <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>{product.price}</span>
+                        <button className="glass" onClick={(e) => addToCart(product, e)} style={{ padding: '0.5rem 0.8rem', borderRadius: '0.8rem', background: 'var(--accent-light)', color: 'var(--primary)', fontSize: '0.8rem', fontWeight: 'bold' }}>Add</button>
+                      </div>
+
+                      {/* Mobile price row */}
+                      <div className="card-mobile-price" style={{ display: 'none', flexDirection: 'column', gap: '0.3rem', marginTop: '0.8rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
+                          <span style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--text-main)' }}>{product.price}</span>
+                          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>with lenses</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                          <span style={{ textDecoration: 'line-through', color: 'var(--text-muted)', fontSize: '0.75rem' }}>₹4999</span>
+                          <span style={{ color: '#22c55e', fontSize: '0.7rem', fontWeight: 600 }}>(30% OFF)</span>
+                        </div>
+                      </div>
+
+                      {/* Mobile View button */}
+                      <button className="card-view-btn" onClick={(e) => { e.stopPropagation(); handleProductClick(product); }} style={{ display: 'none', width: '100%', marginTop: '0.8rem', padding: '0.55rem', borderRadius: '0.6rem', border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', color: 'var(--text-main)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', textAlign: 'center' }}>View</button>
+                    </motion.div>
+                  ))}
+                </div>
+                <style dangerouslySetInnerHTML={{
+                  __html: `
+                .product-track::-webkit-scrollbar { display: none; }
+                .product-track { -ms-overflow-style: none; scrollbar-width: none; }
+                @media (max-width: 1024px) { .product-track { gap: 1.5rem; } }
+                @media (max-width: 768px) { .product-track { gap: 1rem; } }
+            `}} />
               </div>
             </div>
           </motion.section>

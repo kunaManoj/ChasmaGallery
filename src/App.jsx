@@ -121,9 +121,9 @@ const Logo = ({ onClick }) => (
       src="/logo.png"
       alt="Chasma Gallery Logo"
       style={{
-        height: '48px',
-        width: '220px',
-        objectFit: 'cover',
+        height: '56px',
+        width: '280px',
+        objectFit: 'contain',
         borderRadius: '16px'
       }}
     />
@@ -239,7 +239,15 @@ const App = () => {
     return filtered.length > 0 ? filtered : products;
   }, [products]);
 
-  const featuredProducts = useMemo(() => glassesProducts.slice(0, 10), [glassesProducts]);
+  const featuredProducts = useMemo(() => {
+    const featured = glassesProducts.slice(0, 10);
+    const scott = glassesProducts.find(p => p.name && p.name.includes('Scott SC5728'));
+    
+    if (scott) {
+      return [scott, ...featured.slice(1)];
+    }
+    return featured;
+  }, [glassesProducts]);
   const latestProducts = useMemo(() => {
     const slice = glassesProducts.slice(10, 20);
     return slice.length ? slice : featuredProducts;
@@ -387,8 +395,12 @@ const App = () => {
       </div>
 
       {/* Navbar */}
-      <nav className="glass" style={{ position: 'sticky', top: 0, width: '100%', maxWidth: 'none', zIndex: 1000, padding: '0.4rem 2%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderRadius: '0 0 1.5rem 1.5rem', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <Logo onClick={() => goTo('home')} />
+      <nav className="glass navbar-desktop-layout" style={{ position: 'sticky', top: 0, width: '100%', maxWidth: 'none', zIndex: 1000, padding: '0.75rem 2%', display: 'flex', justifyContent: 'flex-start', alignItems: 'center', borderRadius: '0 0 1.5rem 1.5rem', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <div className="mobile-menu-icon" style={{ display: 'none', cursor: 'pointer' }} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+        </div>
+        
+        <Logo onClick={() => goTo('home')} className="navbar-logo" />
 
         <div className="nav-links" style={{ display: 'none', position: 'absolute', left: '50%', transform: 'translateX(-50%)', gap: '2.5rem' }}>
           {renderNavLinks()}
@@ -399,7 +411,12 @@ const App = () => {
           __html: `
           @media (min-width: 769px) {
             .nav-links { display: flex !important; }
-            .mobile-toggle { display: none !important; }
+            .mobile-menu-icon { display: none !important; }
+            .navbar-logo { order: unset; flex: unset; text-align: unset; }
+            .mobile-user-icon { display: none !important; }
+            .desktop-menu-toggle { display: flex !important; }
+            .navbar-right-buttons { margin-left: auto !important; }
+            nav.navbar-desktop-layout { justify-content: flex-start !important; }
           }
           .nav-link { 
             background: none; 
@@ -510,7 +527,18 @@ const App = () => {
           
           /* ===== COMPREHENSIVE MOBILE RESPONSIVENESS ===== */
           @media (max-width: 768px) {
-            nav.glass { padding: 0.4rem 3% !important; }
+            /* Mobile navbar layout */
+            nav.navbar-desktop-layout {
+              padding: 0.4rem 3% !important;
+              justify-content: space-between !important;
+            }
+            
+            .mobile-menu-icon { display: flex !important; }
+            .navbar-logo { order: 2; flex: 1; text-align: center; }
+            .mobile-user-icon { display: flex !important; }
+            .desktop-menu-toggle { display: none !important; }
+            .navbar-right-buttons { margin-left: 0 !important; }
+            .navbar-right-buttons > div:first-child { display: none !important; }
             
             /* Hero */
             .landing-page section[style*="height: 100vh"] h1 { font-size: clamp(1.8rem, 6vw, 2.5rem) !important; }
@@ -610,7 +638,7 @@ const App = () => {
           }
         `}} />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+        <div className="navbar-right-buttons" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginLeft: 'auto' }}>
           <div style={{ cursor: 'pointer', position: 'relative' }} onClick={() => goTo('cart')}>
             <ShoppingCart size={24} />
             {cart.length > 0 && (
@@ -619,10 +647,10 @@ const App = () => {
               </span>
             )}
           </div>
-          <div style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+          <div className="mobile-user-icon" style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
             <User size={26} />
           </div>
-          <div className="mobile-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)} style={{ cursor: 'pointer' }}>
+          <div className="desktop-menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)} style={{ cursor: 'pointer' }}>
             {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </div>
         </div>
@@ -635,10 +663,18 @@ const App = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="glass"
+            className="glass mobile-menu-container"
             style={{ position: 'fixed', top: '70px', left: '4%', right: '4%', padding: '2rem', zIndex: 999, borderRadius: '1rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', alignItems: 'center' }}
           >
             {renderNavLinks(true)}
+            
+            {/* Cart option in mobile menu */}
+            <div style={{ width: '100%', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
+              <button onClick={() => { goTo('cart'); setIsMenuOpen(false); }} style={{ background: 'rgba(96, 165, 250, 0.2)', border: '1px solid rgba(96, 165, 250, 0.5)', color: 'var(--primary)', padding: '0.75rem 1.5rem', borderRadius: '0.5rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem', fontWeight: '600' }}>
+                <ShoppingCart size={20} />
+                Cart ({cart.reduce((a, b) => a + b.quantity, 0)})
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -908,9 +944,8 @@ const App = () => {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="section-padding" style={{ padding: '2.5rem 0' }}>
                 <div style={{ width: '100vw', marginLeft: 'calc(50% - 50vw)', padding: 0 }}>
-                  <div className="product-slider-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem', padding: '0 1.5rem' }}>
+                  <div className="product-slider-header" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '2.5rem', padding: '0 1.5rem', width: '100%' }}>
                     <h2 className="product-slider-title" style={{ fontSize: '2.2rem' }}>{title}</h2>
-                    <button type="button" onClick={() => goTo('shop')} style={{ color: 'var(--primary)', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}>View All</button>
                   </div>
 
                   <div className="product-slider" style={{ position: 'relative', overflow: 'hidden', width: '100%' }}>
@@ -977,6 +1012,10 @@ const App = () => {
                   @media (max-width: 1024px) { .product-track { gap: 1.5rem; } }
                   @media (max-width: 768px) { .product-track { gap: 1rem; } }
               `}} />
+                  </div>
+                  
+                  <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
+                    <button type="button" onClick={() => goTo('shop')} style={{ color: 'var(--primary)', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem' }}>View All</button>
                   </div>
                 </div>
               </motion.section>
@@ -1108,7 +1147,7 @@ const App = () => {
               </div>
 
               <div style={{ padding: '4rem 3rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#0d0d0d' }}>
-                <h2 className="promo-title" style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 800, marginBottom: '1rem', lineHeight: 1.2, color: 'white' }}>Sunglasses with lenses to suit your taste</h2>
+                <h2 className="promo-title" style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 800, marginBottom: '1rem', lineHeight: 1.2, color: 'white', textAlign: 'center' }}>Sunglasses with lenses to suit your taste</h2>
                 <p className="promo-desc" style={{ color: '#aaaaaa', fontSize: '1.1rem', marginBottom: '2.5rem', lineHeight: 1.6 }}>You've found your perfect frame, but you'd like different lenses? No problem! Many of our sunglasses can be fitted with custom lenses. Even without a prescription!</p>
 
                 <button className="glass-btn-professional promo-btn" style={{ alignSelf: 'flex-start', background: '#d34a1c', color: 'white', padding: '1rem 2.5rem', borderRadius: '50px', fontWeight: 'bold', fontSize: '1rem', border: 'none', cursor: 'pointer', marginBottom: '3rem', boxShadow: '0 4px 15px rgba(211,74,28,0.3)' }} onClick={() => goTo('shop')}>Try it now</button>
@@ -1141,9 +1180,8 @@ const App = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="section-padding" style={{ padding: '2.5rem 0' }}>
             <div style={{ width: '100vw', marginLeft: 'calc(50% - 50vw)', padding: 0 }}>
-              <div className="product-slider-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem', padding: '0 1.5rem' }}>
+              <div className="product-slider-header" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginBottom: '2.5rem', padding: '0 1.5rem', width: '100%' }}>
                 <h2 className="product-slider-title" style={{ fontSize: '2.2rem' }}>Popular Frames</h2>
-                <button type="button" onClick={() => goTo('shop')} style={{ color: 'var(--primary)', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}>View All</button>
               </div>
 
               <div className="product-slider" style={{ position: 'relative', overflow: 'hidden', width: '100%' }}>
@@ -1211,6 +1249,10 @@ const App = () => {
                 @media (max-width: 768px) { .product-track { gap: 1rem; } }
             `}} />
               </div>
+              
+              <div style={{ display: 'flex', justifyContent: 'center', margin: '2rem 0' }}>
+                <button type="button" onClick={() => goTo('shop')} style={{ color: 'var(--primary)', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem' }}>View All</button>
+              </div>
             </div>
           </motion.section>
 
@@ -1236,7 +1278,7 @@ const App = () => {
               </div>
 
               <div style={{ padding: '4rem 3rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#0d0d0d' }}>
-                <h2 className="promo-title" style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 800, marginBottom: '2.5rem', lineHeight: 1.2, color: 'white' }}>Big discounts at the end of the season</h2>
+                <h2 className="promo-title" style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 800, marginBottom: '2.5rem', lineHeight: 1.2, color: 'white', textAlign: 'center' }}>Big discounts at the end of the season</h2>
 
                 <button className="glass-btn-professional promo-btn" style={{ alignSelf: 'flex-start', background: '#d34a1c', color: 'white', padding: '1rem 2.5rem', borderRadius: '50px', fontWeight: 'bold', fontSize: '1rem', border: 'none', cursor: 'pointer', marginBottom: '3rem', boxShadow: '0 4px 15px rgba(211,74,28,0.3)' }} onClick={() => goTo('shop')}>Discover all sports eyewear</button>
 
